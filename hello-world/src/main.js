@@ -1,8 +1,16 @@
-import Vue from 'vue'
+import './assets/main.css'
+
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+
 import App from './App.vue'
+import About from './views/AboutView.vue'
+import router from './router'
 
-Vue.config.productionTip = false
+// const app = createApp(App)
+const app = createApp(About)
 
-new Vue({
-  render: h => h(App),
-}).$mount('#app')
+app.use(createPinia())
+app.use(router)
+
+app.mount('#app')
