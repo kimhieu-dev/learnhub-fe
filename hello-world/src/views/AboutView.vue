@@ -1,14 +1,15 @@
 <template>
-  <header>Day la trang web vue dau tien</header>
+  <header>This is first vue project</header>
 
   <main>
-    <button @click="xuat">Xuat tinh</button>
-    <input type="text" v-model="inputValue" placeholder="Nhap vao day" />
+    <!-- <button @click="xuat">Xuat tinh</button> -->
+    <button @click="demo()">Demo</button>
+
+    <input v-model="hellohieu" type="text" placeholder="type something" />
   </main>
 
   <div class="about">
-    <h1>This is an about page Hieu yu bach</h1>
-
+    <h1>This is first vue project</h1>
     <p>{{ inputValue }}</p>
   </div>
 </template>
@@ -24,15 +25,22 @@
 </style>
 
 <script>
+
+
 export default {
   data() {
     return {
-      inputValue: ''
+      inputValue: 'hello ves'
     }
   },
   methods: {
-    xuat() {
+    demo1() {
       console.log("Hello, Vue!");
+    },
+
+    demo(keyword){
+      console.log(keyword);
+      this.inputValue = keyword;
     }
   }
 }
