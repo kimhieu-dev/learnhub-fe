@@ -2,6 +2,7 @@
 import { useUsers } from '@/composables/useUsers'
 
 const { users, loading, error, fetchAllUsers } = useUsers()
+
 </script>
 
 <template>
@@ -11,6 +12,7 @@ const { users, loading, error, fetchAllUsers } = useUsers()
       <button @click="fetchAllUsers" :disabled="loading">
         {{ loading ? 'Loading...' : 'All' }}
       </button>
+      <button @click="addUser">Add</button>      
     </div>
 
     <p v-if="error" class="error">{{ error }}</p>
